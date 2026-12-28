@@ -1,0 +1,17 @@
+// SCA stage for your pipeline. It needs access to PyPI and OSV.
+pipeline {
+  agent any
+  stages {
+    stage('HubTrack') {
+      steps {
+        sh '''
+          python3 -m venv .hubtrack-venv
+          .hubtrack-venv/bin/pip install -q -r tools/hubtrack/requirements.txt
+          PYTHONPATH=tools/hubtrack .hubtrack-venv/bin/python -m hubtrack scan . \
+            --fail-on high --json hubtrack.json
+        '''
+      }
+      post { always { archiveArtifacts artifacts: 'hubtrack.json', allowEmptyArchive: true } }
+    }
+  }
+}

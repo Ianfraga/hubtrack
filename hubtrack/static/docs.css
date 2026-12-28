@@ -1,0 +1,11 @@
+@font-face { font-family: "Lexend"; src: url(vendor/lexend-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; }
+:root { --bg: #f3effd; --panel: #fff; --ink: #282a36; --soft: #5d5a7a; --accent: #644ac9; color-scheme: light; }
+:root.dark-mode { --bg: #282a36; --panel: #2f3142; --ink: #f8f8f2; --soft: #b3b8d6; --accent: #bd93f9; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 "Lexend", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 12px; padding: 10px 24px; font-weight: 600; } header a { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 19px; } header span { color: var(--soft); } header .spec { margin-left: auto; font-size: 14px; color: var(--accent); }
+html.dark-mode, html.dark-mode body, html.dark-mode .swagger-ui { background: var(--bg); }
+.swagger-ui, .swagger-ui .info .title, .swagger-ui .opblock-tag, .swagger-ui .opblock .opblock-summary-description, .swagger-ui .btn, .swagger-ui select, .swagger-ui label, .swagger-ui table thead tr th, .swagger-ui .parameter__name, .swagger-ui .response-col_status, .swagger-ui .tab li, .swagger-ui .markdown p, .swagger-ui .renderedMarkdown p, .swagger-ui .opblock-description-wrapper p { font-family: "Lexend", system-ui, sans-serif; }
+.swagger-ui .scheme-container { box-shadow: none; border-radius: 16px; } html.dark-mode .swagger-ui .scheme-container { background: var(--panel); }
+.swagger-ui .info { margin: 24px 0; } .swagger-ui .opblock { border-radius: 12px; box-shadow: none; } .swagger-ui .opblock-tag { border-bottom: 0; }
+html.dark-mode .swagger-ui .examples-select__section-label { color: var(--soft); }
+.swagger-ui .info .link { display: none; }

@@ -1,0 +1,11 @@
+cvss>=3.2
+flask>=3.0
+networkx>=3.2
+node-semver>=0.9
+numpy>=2.0
+packaging>=24.0
+requests>=2.32
+resolvelib>=1.1
+tomli>=2.0; python_version < "3.11"
+waitress>=3.0
+truststore>=0.10
