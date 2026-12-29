@@ -90,9 +90,7 @@ def cmd_scan(args) -> int:
 
 
 def cmd_serve(args) -> int:
-    from waitress import create_server
-
-    from .web import create_app
+    from .web import bind, create_app
 
     local = args.host in ("127.0.0.1", "localhost", "::1")
     token = os.environ.get("HUBTRACK_API_TOKEN", "").strip()
@@ -101,13 +99,7 @@ def cmd_serve(args) -> int:
               "Put a proxy with HTTPS in front of it, because the token travels in every request.", file=sys.stderr)
         return 2
     app = create_app(HOME, local_only=local, token=token)
-    server = None
-    for port in range(args.port, args.port + 10):  # another copy may already be running
-        try:
-            server = create_server(app, host=args.host, port=port, threads=8, max_request_body_size=230 * 1024 * 1024)
-            break
-        except OSError:
-            continue
+    server, port = bind(app, args.host, args.port)
     if server is None:
         print(f"Error: ports {args.port} to {args.port + 9} are all in use. Choose another with --port.", file=sys.stderr)
         return 2
@@ -122,10 +114,17 @@ def cmd_serve(args) -> int:
     return 0
 
 
+def cmd_desktop(args) -> int:
+    from .desktop import run
+
+    return run(HOME)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="hubtrack", description=__doc__)
     commands = parser.add_subparsers(dest="command")
     serve = commands.add_parser("serve", help="open the web interface (default)")
+    commands.add_parser("desktop", help="open the interface in its own window")
     ci = commands.add_parser("scan", help="scan from the terminal, for CI")
     for p in (parser, serve):
         p.add_argument("--host", default="127.0.0.1")
@@ -144,7 +143,7 @@ def main() -> int:
     ci.add_argument("--json", help="write the full result to this file")
     parser.add_argument("--version", action="version", version=f"hubtrack {__version__}")
     args = parser.parse_args()
-    return cmd_scan(args) if args.command == "scan" else cmd_serve(args)
+    return {"scan": cmd_scan, "desktop": cmd_desktop}.get(args.command, cmd_serve)(args)
 
 
 if __name__ == "__main__":

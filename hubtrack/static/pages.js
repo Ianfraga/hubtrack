@@ -247,4 +247,6 @@ const navigate = attempt(async () => {
 });
 document.documentElement.dataset.theme = recall("theme") || "dark";
 window.addEventListener("hashchange", navigate);
+// A file dropped outside the drop area would replace the page, and the desktop window has no back button.
+for (const type of ["dragover", "drop"]) window.addEventListener(type, (e) => e.preventDefault());
 document.fonts.load('14px "Lexend"').finally(navigate);

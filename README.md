@@ -12,7 +12,19 @@
 - **A plan you can apply**: Markdown, patched `requirements.txt` or npm overrides.
 - **Runs on your computer.** Nothing in the project is executed, and only library names and versions are looked up.
 
-[Run](#run-the-executable) · [How it works](#how-it-works) · [AI and incidents](#ai-libraries-and-supply-chain-incidents) · [Import](#what-you-can-import) · [API](#api) · [CI](#terminal-and-ci) · [Metrics](#how-the-order-is-computed) · [Limits](#limits)
+[Desktop app](#desktop-app) · [Run](#run-the-executable) · [How it works](#how-it-works) · [AI and incidents](#ai-libraries-and-supply-chain-incidents) · [Import](#what-you-can-import) · [API](#api) · [CI](#terminal-and-ci) · [Metrics](#how-the-order-is-computed) · [Limits](#limits)
+
+## Desktop app
+
+On a Mac with Apple silicon (macOS 13+), open `hubtrack-macos-arm64.dmg` and drag HubTrack to Applications. It is the same interface in its own window, with no terminal, browser or Python needed.
+
+The app is not notarized. If you downloaded it and macOS refuses to open it, go to System Settings, Privacy & Security, and select **Open Anyway**.
+
+- It shares `~/.hubtrack` with the executable, so your projects appear in both. Errors go to `~/.hubtrack/desktop.log`.
+- Apps opened from the Finder do not see variables set in your shell, such as `HUBTRACK_GITHUB_TOKEN`. Type the token on the page, or start it from the terminal with `/Applications/HubTrack.app/Contents/MacOS/HubTrack`.
+- While it is open, the API is at port 8775 instead of 8765.
+
+From source, on any system: `pip install -r requirements-desktop.txt && python -m hubtrack desktop`. On Linux, pywebview also needs GTK or Qt.
 
 ## Run the executable
 
@@ -93,6 +105,7 @@ Needs Go 1.22+ and [uv](https://docs.astral.sh/uv/). Any system can build for al
 ```bash
 python packaging/build.py                 # this computer
 python packaging/build.py all             # Linux, macOS (Apple silicon and Intel), Windows
+python packaging/build.py app             # the desktop app, in a .dmg: only on a Mac, with Xcode's command line tools instead of Go
 ```
 
 `.github/workflows/build.yml` builds each one on its own system and runs it there.
