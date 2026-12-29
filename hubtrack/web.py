@@ -176,7 +176,7 @@ def create_app(data_dir: Path, *, local_only: bool = True, token: str | None = N
                 job.update(status="error", message=str(exc))
             except Exception as exc:
                 log.exception("scan failed")
-                job.update(status="error", message=f"The scan failed ({type(exc).__name__}). See the terminal for details.")
+                job.update(status="error", message=f"The scan failed ({type(exc).__name__}). See the terminal, or desktop.log in the HubTrack data folder.")
 
         threading.Thread(target=work, daemon=True).start()
         return jsonify(job=ident), 202
@@ -356,6 +356,18 @@ def create_app(data_dir: Path, *, local_only: bool = True, token: str | None = N
         return _download(buffer.getvalue(), "patched-requirements.zip", "application/zip")
 
     return app
+
+
+def bind(app: Flask, host: str, port: int):
+    """(server, port) on the first free port of ten, because another copy may already be running."""
+    from waitress import create_server
+
+    for candidate in range(port, port + 10):
+        try:
+            return create_server(app, host=host, port=candidate, threads=8, max_request_body_size=230 * 1024 * 1024), candidate
+        except OSError:
+            continue
+    return None, None
 
 
 def _download(content, name: str, kind: str) -> Response:
