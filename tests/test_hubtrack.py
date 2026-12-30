@@ -403,6 +403,12 @@ def test_epss_order_weighs_the_dependents_and_leaves_the_default_alone():
     assert [n["name"] for n in plan.queue(data)] == ["hub", "leaf"]
 
 
+@pytest.mark.parametrize("epss,want", [(0.99982, "99.982%"), (0.99999, "99.999%"), (0.2, "20%"), (0.02974, "2.974%"), (0.00001, "0.001%"), (0.0, "0%"), (1.0, "100%")])
+def test_epss_is_shown_as_published(epss, want):
+    from hubtrack.threat import percent
+    assert percent(epss) == want
+
+
 def test_threat_lists_are_optional_and_not_downloaded_for_nothing():
     import requests
 

@@ -20,6 +20,11 @@ EPSS_URL = os.environ.get("HUBTRACK_EPSS_URL", "https://epss.empiricalsecurity.c
 MAX_AGE = 24 * 3600  # EPSS is published once a day
 
 
+def percent(epss: float) -> str:
+    """The published score as it is: EPSS has five decimals, so 0.99982 is 99.982%, never 100%."""
+    return f"{epss * 100:.3f}".rstrip("0").rstrip(".") + "%"
+
+
 def read_kev(blob: bytes) -> list[str]:
     return [item["cveID"] for item in json.loads(blob)["vulnerabilities"]]
 
